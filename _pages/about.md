@@ -19,7 +19,7 @@ redirect_from:
     <i class="fas fa-newspaper"></i>
     <span>Substack</span>
   </a>
-  <a href="https://x.com/endlessgit" class="social-link">
+  <a href="https://x.com/omni_allie" class="social-link">
     <i class="fab fa-twitter"></i>
     <span>X</span>
   </a>
