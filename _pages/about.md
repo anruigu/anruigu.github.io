@@ -38,5 +38,3 @@ Hey! I lead [oversight research](https://www.lesswrong.com/posts/fBBDLoxqZZafP3x
 - xAI: <a href="https://x.ai/news/grok-4-1">Grok 4.1</a> and 4.2 posttraining -- data, recipe, and evals for non-verifiable domains & user alignment
 - X: improved your feed -- more personalization, less slop
 - Smith: led trademarked [semiconductor computer vision](https://smithweb.com/general/introducing-argus-smiths-visual-inspection-solution-powered-by-ai/) deployed globally
-
-I swear by the things that unite us and seek to apply this principle to different intelligences, currently via multi-agent posttraining. I also write about technical and philosophical questions around human-AI co-evolution.
