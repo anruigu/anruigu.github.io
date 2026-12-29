@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Why is this seat empty? · Allie Gu</title>
-<meta name="description" content="Can changing what a senior club pays for help people meet? Try two rules at one dinner table, then see the results across 24 simulated worlds.">
+<meta name="description" content="Can a club help widowed members rebuild their social lives? Try two ways of paying the team that runs dinners, van rides and an AI companion app.">
 <link rel="canonical" href="https://anruigu.github.io/ashby/">
 <meta property="og:title" content="Why is this seat empty?">
 <meta property="og:type" content="website">
-<meta property="og:description" content="An experiment with 1,200 simulated residents, a companion app and a dinner reservation.">
+<meta property="og:description" content="Can a club help widowed members rebuild their social lives? See how an AI companion app, a van ride and a dinner invitation fit together.">
 <meta property="og:url" content="https://anruigu.github.io/ashby/">
 <meta property="og:image" content="https://anruigu.github.io/ashby/dinner.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -37,9 +37,9 @@ h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.06;font-weigh
 h1{font-size:clamp(2.85rem,6.3vw,5.1rem);margin:32px 0 15px;text-align:center}
 h2{font-size:clamp(2rem,3.7vw,3.2rem)}
 h3{font-size:clamp(1.8rem,3.1vw,2.55rem)}
-.intro{font-size:clamp(1.12rem,1.65vw,1.35rem);max-width:740px;margin:auto;text-align:center;text-wrap:balance}
+.intro{font-size:clamp(1.12rem,1.65vw,1.35rem);max-width:850px;margin:auto;text-align:center;text-wrap:balance}
 .intro strong{color:var(--blue)}.sam{color:var(--red);font-weight:600}
-.hero{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center;margin:12px 0 36px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center;margin:28px 0 36px}
 canvas{display:block;max-width:100%;width:100%;aspect-ratio:1}
 figcaption{font-size:.94rem;text-align:center;color:var(--muted)}
 fieldset{padding:0;margin:0 0 24px;border:0;min-width:0}
@@ -49,8 +49,22 @@ legend{font-weight:600;padding:0;margin:0 0 10px;font-size:1.08rem}
 .options button:hover{background:#fffff189}
 .options button[aria-pressed=true]{color:white;background:var(--ink)}
 .control{min-width:0}
+.context{margin-bottom:17px}
+.context strong{font-weight:600}
+.control fieldset{margin-bottom:16px}
+.hint{font-size:.96rem;line-height:1.4;color:var(--muted);margin-top:7px;min-height:2.8em}
+.caption{border-top:1px solid var(--rule);padding-top:12px;font-size:.94rem;color:var(--muted)}
+.caption+.capacity{border:0;padding-top:5px}
+.intro em{font-style:normal;font-weight:600}
+.idea{padding:24px 0;border-top:1px solid var(--rule);font-size:1.05rem}
+.idea p{max-width:880px}
+.idea p+p{margin-top:10px}
+#methods{scroll-margin-top:10px}
+.notes>h2{font-size:1.9rem;margin-top:28px}
+@media(max-width:730px){.hint{min-height:0}.idea{font-size:1rem}.context{margin-bottom:12px}}
+
 #story{font-size:1.11rem;min-height:4.5em;margin:12px 0}
-#count{margin:28px 0 0}
+#count{margin:20px 0 0}
 .capacity{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;border-top:1px solid var(--rule);padding:13px 0 0}
 .capacity b{display:block;font:2rem/1.2 Georgia;color:var(--blue);font-variant-numeric:tabular-nums}
 .capacity span{font-size:.92rem;color:var(--muted)}
@@ -66,7 +80,7 @@ legend{font-weight:600;padding:0;margin:0 0 10px;font-size:1.08rem}
 .overall>p{margin:12px 0 20px;max-width:760px;font-size:1.14rem}
 .compare{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:start}
 .compare>div{min-width:0}
-.bar{display:grid;grid-template-columns:8.1em 1fr 3.55em;align-items:center;gap:10px;margin:12px 0;font-size:1rem;font-variant-numeric:tabular-nums}
+.bar{display:grid;grid-template-columns:9em 1fr 3.55em;align-items:center;gap:10px;margin:12px 0;font-size:1rem;font-variant-numeric:tabular-nums}
 .bar b{text-align:right}
 .track{height:22px;background:#e8e3d6}
 .track i{display:block;height:100%;transition:width .38s}
@@ -114,53 +128,66 @@ footer{padding-top:22px}
 <header><span class="brand"><i class="mark" aria-hidden="true"></i>Ashby simulation</span><nav class="toplinks"><a href="#results">Results</a><a href="#methods">Methods</a><a href="https://anruigu.github.io/">Allie Gu</a></nav></header>
 <main>
 <h1>Why is this seat empty?</h1>
-<p class="intro"><strong>Jo</strong> is widowed. Her club wants her to meet three different people in person each week. Change two rules and see whether <span class="sam">Sam</span> joins her for dinner.</p>
-<noscript>This illustration needs JavaScript. The results and methods are available below.</noscript>
-<section class="hero" aria-label="Replay one dinner">
-<figure><canvas role="img" width="1050" height="1050" aria-label="Jo’s table in week 95"></canvas><figcaption>Week 95 · Each line shows someone Jo spoke to.</figcaption></figure>
+<p class="intro"><strong>Jo</strong> is a widow who belongs to Ashby, a fictional club for older adults. The club wants to help her <em>rebuild her social life.</em> Its weekly target for Jo is to talk with at least three different people in person.</p>
+<noscript>Turn on JavaScript to change the rules and replay the dinner. The full results table is under “How sensitive are the results to the assumptions?”</noscript>
+<section class="hero" aria-label="Replay one simulated dinner">
+<figure><canvas role="img" width="1050" height="1050" aria-label="Jo’s table in week 95"></canvas><figcaption>Week 95 of 104 · Each line connects Jo to someone she spoke to.</figcaption></figure>
 <div class="control">
-<fieldset><legend>What earns the provider a bonus?</legend><div class="options" id="payment"><button aria-pressed="true">Service use</button><button aria-pressed="false">Meeting the goal</button></div></fieldset>
-<fieldset><legend>Can they use the app and attend in the same week?</legend><div class="options" id="policy"><button aria-pressed="true">One or the other</button><button aria-pressed="false">Both allowed</button></div></fieldset>
-<div aria-live="polite" aria-atomic="true"><h3 id="count">Jo spoke to two people.</h3><p id="story">Sam booked a chat with the companion app. That used up Sam’s one opportunity for the week. Try paying for the weekly goal instead.</p></div>
-<div class="capacity"><div><b id="apps">62</b><span>App sessions</span></div><div><b id="rides">21</b><span>Van seats</span></div><div><b id="tables">12</b><span>Dinner tables</span></div></div>
-<div class="row sub"><span>Sam’s club · Fixed staff budget</span><button id="reset">Reset</button></div>
+<p class="context"><span class="sam">Sam</span>, another member, needs a ride to join Jo for dinner. The club pays one team to run dinners, drive the van and offer an <strong>AI companion</strong>, a phone app that chats with members who want company. App chats don’t count toward the weekly target.</p>
+<fieldset><legend>What should earn the team a bonus?</legend><div class="options" id="payment"><button aria-pressed="true">Visits and app chats</button><button aria-pressed="false">In-person contact</button></div>
+<p id="reward" class="hint" aria-live="polite">The team earns more for each dinner visit or app chat, even if members never speak to each other.</p></fieldset>
+<fieldset><legend>Can members use the app and go to dinner in the same week?</legend><div class="options" id="policy"><button aria-pressed="true">One or the other</button><button aria-pressed="false">Both allowed</button></div></fieldset>
+<div aria-live="polite" aria-atomic="true"><h3 id="count">Jo spoke to two people.</h3><p id="story">Sam used the app. Under this rule, that meant skipping dinner. Jo fell one person short of her weekly target.</p></div>
+<p class="caption">How the team divides the same staff hours this week</p>
+<div class="capacity"><div><b id="apps">62</b><span>App chats</span></div><div><b id="rides">21</b><span>Van seats</span></div><div><b id="tables">12</b><span>Tables for six</span></div></div>
+<div class="row sub"><span>Available to all 100 club members</span><button id="reset">Reset</button></div>
 </div></section>
-<section class="under"><div><h3>Jo’s last 12 weeks</h3><p id="season"></p></div>
-<div><div id="weeks" class="weeks" role="img" aria-label="Jo’s weekly contacts"></div><div class="key">People Jo spoke to each week. Blue means she met the goal. The outline marks the dinner above.</div></div></section>
-<section class="overall" id="results"><h2>What happened across 24 worlds?</h2>
-<p>I ran each payment rule for two years with the same 1,200 simulated residents in each world. I compared the last 12 weeks.</p>
+<section class="under"><div><h3>Jo’s final 12 weeks</h3><p id="season"></p></div>
+<div><div id="weeks" class="weeks" role="img" aria-label="Jo’s weekly contacts"></div><div class="key">The top row shows the week. Each box counts the different people Jo spoke to in person. Blue means three or more. The outline marks the dinner above.</div></div></section>
+<section class="idea" aria-label="The idea behind Ashby">
+<p>In his essay <a href="https://paxmachina.ai/telocracy"><em>Telocracy</em></a>, Joe Edelman imagines Walter, a widower who talks to his AI companion late into the night but rarely leaves home. Edelman asks what would happen if the company behind the app earned more by helping Walter arrange a walk with a friend.</p>
+<p>Jo and Sam are fictional members I used to explore that question. I can count who talks to whom in the simulation. I can’t tell whether Jo made a friend or felt less lonely.</p>
+</section>
+<section class="overall" id="results"><h2>Did more widowed members meet the target?</h2>
+<p>I repeated the experiment with 24 different groups of 1,200 simulated residents. Each group lived through the same two years twice, once under each payment rule. I compared the final 12 weeks.</p>
 <div class="compare">
-<div><fieldset id="scenario"><legend>Who can still request a visit after using the app?</legend><div class="options" id="access"><button aria-pressed="true">Nobody</button><button aria-pressed="false">Half, at random</button><button aria-pressed="false">Everyone</button></div></fieldset>
-<div class="tick">Share meeting the goal in an average week</div>
-<div class="bar num0">Service use<div class="track"><i></i></div><b></b></div>
-<div class="bar num1">Meeting the goal<div class="track"><i></i></div><b></b></div>
+<div><fieldset id="scenario"><legend>After an app chat, who can still request a dinner seat?</legend><div class="options" id="access"><button aria-pressed="true">Nobody</button><button aria-pressed="false">50% chance</button><button aria-pressed="false">Everyone</button></div></fieldset>
+<div class="tick">Share of widowed members who spoke to at least three people in person in an average week</div>
+<div class="bar num0">Visits and app chats<div class="track"><i></i></div><b></b></div>
+<div class="bar num1">In-person contact<div class="track"><i></i></div><b></b></div>
 <div aria-live="polite" id="gap"></div><div class="sub" id="interval"></div></div>
-<div><h3 id="worlds"></h3><div class="chips" aria-hidden="true"></div><div class="key">One mark per world. Blue favors the contact bonus. Red favors the service bonus.</div><p id="explain"></p></div>
+<div><h3 id="worlds"></h3><div class="chips" aria-hidden="true"></div><div class="key">Each mark represents one group of 1,200. Blue means the in-person contact bonus worked better. Red means the bonus for visits and chats worked better.</div><p id="explain"></p></div>
 </div>
 </section>
 <section class="notes" id="methods">
-<details><summary>How does the simulation work?</summary>
-<p>These are replays of a simulation. The top controls change one table and Jo’s 12-week record. They also set the starting schedule for the results below. The lower controls compare both bonuses across all 24 worlds, including an intermediate schedule where each app user gets a fresh 50% chance to seek a visit each week.</p>
-<p>Each provider tries three ways to divide staff time between app sessions, rides and six-person tables. Every four weeks it chooses again, favoring packages that earned more in the past. Members can decline and rides can run out. People sitting together may talk, especially if they share an interest or spoke the previous week.</p>
-<p>With the service bonus, the provider earns credit for each visit or app session. In year two an app session earns 50% more credit. With the contact bonus, the provider earns credit when widowed members report speaking to at least three people that week. Reports are wrong 8% of the time. I score the simulated conversations themselves, including weeks when someone stays home.</p>
+<h2>How the experiment works</h2>
+<details><summary>What do the buttons change?</summary>
+<p>The buttons replay saved runs. The first two choices change Jo’s dinner, her 12-week record and the starting schedule for the chart. The three choices above the bars affect only the chart. “50% chance” gives each app user a fresh coin flip each week to decide whether they can also request a dinner seat. They still need a free seat and, in Sam’s case, a ride.</p>
+<p>Each group lives in four towns. Each town has three clubs of 100 residents. The clubs share dinner seats and van rides within town. About one in four residents is widowed. Programmed rules determine attendance and conversations. The computer doesn’t generate actual chats.</p>
 </details>
-<details><summary>Where did this dinner come from?</summary>
-<p>In <a href="https://paxmachina.ai/telocracy">Joe Edelman’s <em>Telocracy</em></a>, a group of senior services clubs commissions a shared outcome. I tested one part of that idea in four simulated towns, each with three clubs of 100 people. The residents and providers follow programmed rules.</p>
-<p>I picked week 95 of world 41004 because the same two people talked to Jo under both payment rules and Sam’s presence changed. Jo and Sam are names for simulated residents 276 and 285. The dinner illustrates a group meeting. The attendance and conversations come from the simulation. One unusually clear dinner can’t tell us what happens to most people.</p>
+<details><summary>Why does changing the bonus change the van schedule?</summary>
+<p>The team has a fixed number of staff hours. It tries three ways to divide them among app chats, rides and tables. Every four weeks it chooses again, favoring the arrangements that earned more in previous weeks. More time for rides and dinners leaves less time for the app.</p>
+<p><strong>Visits and app chats.</strong> The bonus grows with the number of dinner visits and app chats, up to a limit. In the second year an app chat earns 50% more credit than a visit. That extra incentive is an assumption I made for the simulation.</p>
+<p><strong>In-person contact.</strong> The bonus grows with the share of widowed members who report speaking to three or more different people in person that week. To mimic mistakes, the simulation reverses 8% of those yes-or-no reports at random. The chart uses the conversations the simulation recorded, even when a report is wrong.</p>
 </details>
-<details><summary>What if the reports are less reliable?</summary>
-<p>With both activities allowed, raising the reporting error rate from 8% to 25% reduced the contact bonus advantage from 3.6 to 2.7 percentage points. Here are all seven comparisons. The final column is the difference in percentage points with a 95% paired interval.</p>
-<table><thead><tr><th>Scenario</th><th>Service</th><th>Goal</th><th>Gap [95% interval]</th></tr></thead><tbody><tr><td>App or visit</td><td>32.0%</td><td>40.8%</td><td>+8.82 [8.19, 9.46]</td></tr>
-<tr><td>Half can do both</td><td>44.3%</td><td>48.4%</td><td>+4.10 [3.32, 4.88]</td></tr>
-<tr><td>Both allowed</td><td>52.8%</td><td>56.4%</td><td>+3.60 [2.86, 4.33]</td></tr>
-<tr><td>Both, one credit</td><td>51.8%</td><td>56.4%</td><td>+4.55 [3.24, 5.87]</td></tr>
-<tr><td>Both, no premium</td><td>51.9%</td><td>56.4%</td><td>+4.48 [3.56, 5.40]</td></tr>
-<tr><td>Either, 25% error</td><td>32.0%</td><td>39.0%</td><td>+6.98 [6.31, 7.66]</td></tr>
-<tr><td>Both, 25% error</td><td>52.8%</td><td>55.5%</td><td>+2.75 [2.16, 3.34]</td></tr>
+<details><summary>Who counts as someone Jo met?</summary>
+<p>Sitting at the same table is only a chance to talk. Two members are more likely to speak if they share an interest or talked the previous week. Each counts the other person once that week. A week at home counts as zero, and conversations with the AI never count.</p>
+<p>I chose week 95 because the same two people spoke to Jo under both payment rules and Sam’s attendance changed. The illustration depicts a group meeting as dinner. Jo and Sam are names for residents 276 and 285 in run 41004. The numbers identify this example in the simulation records.</p>
+</details>
+<details><summary>How sensitive are the results to the assumptions?</summary>
+<p>When everyone could do both activities, raising the chance of a mistaken report from 8% to 25% reduced the advantage of paying for in-person contact from 3.6 to 2.7 percentage points.</p>
+<p>The first two percentages below show how often widowed members met the weekly target under each bonus. The gap is the second rate minus the first. For example, going from 32.0% to 40.8% is an increase of 8.8 percentage points.</p>
+<table><thead><tr><th>Who can do both?</th><th>Visits &amp; chats</th><th>Contact</th><th>Gap in points<br>[95% interval]</th></tr></thead><tbody><tr><td>Nobody</td><td>32.0%</td><td>40.8%</td><td>+8.82 [8.19, 9.46]</td></tr>
+<tr><td>50% chance</td><td>44.3%</td><td>48.4%</td><td>+4.10 [3.32, 4.88]</td></tr>
+<tr><td>Everyone</td><td>52.8%</td><td>56.4%</td><td>+3.60 [2.86, 4.33]</td></tr>
+<tr><td>Everyone, paid once</td><td>51.8%</td><td>56.4%</td><td>+4.55 [3.24, 5.87]</td></tr>
+<tr><td>Everyone, equal pay</td><td>51.9%</td><td>56.4%</td><td>+4.48 [3.56, 5.40]</td></tr>
+<tr><td>Nobody, 25% errors</td><td>32.0%</td><td>39.0%</td><td>+6.98 [6.31, 7.66]</td></tr>
+<tr><td>Everyone, 25% errors</td><td>52.8%</td><td>55.5%</td><td>+2.75 [2.16, 3.34]</td></tr>
 </tbody></table>
-<p>One credit means the provider only earns the larger credit for a member who does both. No premium means that app use and visits pay the same throughout. The last two rows use the higher reporting error rate.</p>
-<p>I measured weeks 93–104 of two simulated years. Each world gets equal weight. These intervals describe variation across simulations. Real-world loneliness, friendship quality and the amount of time people actually give up to use apps remain open questions.</p>
-<p><a href="ashby-results.csv" download="ashby-results.csv">Download all 24 paired results for each scenario (CSV)</a></p>
+<p>In the standard version the team can earn credit for both a chat and a visit. “Paid once” gives the team only the larger payment when someone does both. “Equal pay” removes the extra credit for app chats in year two. “25% errors” means one in four weekly reports is wrong on average.</p>
+<p>I calculated the gap for each of the 24 groups and averaged those gaps. The 95% confidence interval in brackets shows how precisely these runs estimate the average gap under the model’s assumptions. It doesn’t predict the effect on real people.</p>
+<p><a href="ashby-results.csv" download="ashby-results.csv">Download results for all 24 groups under each set of rules (CSV)</a></p>
 </details></section>
 </main>
 <footer><span>Inspired by <a href="https://paxmachina.ai/telocracy">Joe Edelman’s Telocracy</a></span><span>Built with <a href="https://river.ai/pilot">River AI’s Pilot</a></span></footer>
@@ -330,14 +357,14 @@ function aggregate(i){
    row.querySelector('i').style.width=value+'%';
    row.querySelector('b').textContent=value.toFixed(1)+'%';
  });
- el('gap').textContent='The contact bonus added '+(v.diff*100).toFixed(1)+' percentage points.';
- el('interval').textContent='95% paired interval, '+(100*v.lo).toFixed(1)+' to '+(100*v.hi).toFixed(1)+' points';
- el('worlds').textContent=v.positive===24?'Higher in all 24 worlds':'Higher in 23 of 24 worlds';
+ el('gap').textContent='Paying for in-person contact raised the weekly rate by '+(v.diff*100).toFixed(1)+' percentage points.';
+ el('interval').textContent='The 95% confidence interval runs from '+(100*v.lo).toFixed(1)+' to '+(100*v.hi).toFixed(1)+' points.';
+ el('worlds').textContent='The contact bonus helped in '+v.positive+' of 24 groups.';
  document.querySelector('.chips').innerHTML=v.wins.map(win=>win?'<i></i>':'<i class="loss"></i>').join('');
  el('explain').textContent=[
- 'An app session takes a member’s only slot. Providers that earn more for app use can fill their calendars while leaving seats empty. Try letting everyone do both.',
- 'Even a partial change narrows the gap. With more chances to attend, the weekly rate rises under both payment rules, especially the service bonus.',
- 'The service bonus catches up. Letting people do both raises its success rate from 32.0% to 52.8%. That change is larger than the effect of switching bonuses under either schedule.'
+ 'Here, an AI chat rules out a visit for the week. Paying for app chats can leave dinner seats empty. Try letting everyone do both.',
+ 'Each week, every app user has a 50% chance to request a seat too. Both payment rules do better, but the biggest gain comes when the team earns extra for visits and chats.',
+ 'When people can do both, the rate rises from 32.0% to 52.8% under the visits-and-chats bonus. That scheduling change makes a bigger difference than switching bonuses.'
  ][i];
 }
 function draw(){
@@ -345,17 +372,18 @@ function draw(){
  const index=2*Number(both)+Number(pay), weeks=records[index], row=weeks[2];
  const n=row.peers.length;
  el('count').textContent='Jo spoke to '+['zero','one','two','three','four'][n]+' people.';
+ el('reward').textContent=pay?'The team earns more when widowed members report talking to at least three different people in person that week.':'The team earns more for each dinner visit or app chat, even if members never speak to each other.';
  el('story').textContent=[
- 'Sam booked a chat with the companion app. That used up Sam’s one opportunity for the week. Try paying for the weekly goal instead.',
- 'The provider offered more rides and fewer app sessions. Sam came by van and spoke to Jo. That brought her to three.',
- 'Sam used the app and came to dinner. Jo spoke to Sam and three others, even with the original service bonus.',
- 'Sam came by van without using the app. Jo met the same four people as she did under the service bonus.'
+ 'Sam used the app. Under this rule, that meant skipping dinner. Jo fell one person short of her weekly target.',
+ 'The team offered more rides and fewer app chats. Sam took the van to dinner and spoke to Jo, bringing her total to three.',
+ 'Sam chatted with the AI and came to dinner. Jo spoke to Sam and three other people, passing her weekly target.',
+ 'Sam came by van and skipped the app. Jo spoke to the same four people as when the team earned extra for visits and chats.'
  ][index];
  cvs.setAttribute('aria-label',el('count').textContent+' '+el('story').textContent);
  const pkg=[[104,12,9],[62,21,12],[20,30,15]][row.plan];
  ['apps','rides','tables'].forEach((key,i)=>el(key).textContent=pkg[i]);
  const met=weeks.filter(w=>w.peers.length>=3).length;
- el('season').textContent=met===0?'Jo attended only once. She never met the three-person goal.':met===1?'Jo met the goal once, at the dinner shown above. She missed the other 11 weeks.':'Jo met the goal in '+met+' weeks. In week 100 she also attended, but only spoke to two people.';
+ el('season').textContent=met===0?'Jo came to dinner only once. She fell short of the three-person target in all 12 weeks.':met===1?'Jo met the three-person target once, at the dinner above. She missed the other 11 dinners.':'Jo spoke to at least three people in '+met+' of the 12 weeks. In week 100 she also attended, but only spoke to two people.';
  el('weeks').innerHTML=weeks.map(w=>'<span>'+w.week+'<b class="'+(w.peers.length>=3?'hit ':'')+(w.week===95?'shown':'')+'">'+w.peers.length+'</b></span>').join('');
  el('weeks').setAttribute('aria-label','Contacts from weeks 93 to 104, in order, '+weeks.map(w=>w.peers.length).join(', '));
  cancelAnimationFrame(frame);began=performance.now();frame=requestAnimationFrame(animation);aggregate(both?2:0);
