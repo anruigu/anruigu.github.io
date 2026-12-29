@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why is this seat empty? · Allie Gu</title>
+<meta name="description" content="Can changing what a senior club pays for help people meet? Try two rules at one dinner table, then see the results across 24 simulated worlds.">
+<link rel="canonical" href="https://anruigu.github.io/ashby/">
+<meta property="og:title" content="Why is this seat empty?">
+<meta property="og:type" content="website">
+<meta property="og:description" content="An experiment with 1,200 simulated residents, a companion app and a dinner reservation.">
+<meta property="og:url" content="https://anruigu.github.io/ashby/">
+<meta property="og:image" content="https://anruigu.github.io/ashby/dinner.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A table set for six, with a phone on Sam’s empty chair.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@omni_allie">
+<meta name="theme-color" content="#faf5e9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Ccircle cx='28' cy='28' r='25' fill='%23e9ad3e'/%3E%3Ccircle cx='28' cy='28' r='18' fill='%23fffdf4'/%3E%3Ccircle cx='28' cy='28' r='10' fill='%23204ec1'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#182a32;--blue:#204ec1;--bg:#faf5e9;--rule:#cfc9b9;--muted:#52605e;--red:#b23920}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1190px;padding:0 44px 38px;color:var(--ink);background:var(--bg);font:17px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-wrap:pretty}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover,summary:hover{color:var(--blue)}
+button,summary{cursor:pointer}
+button{font:inherit;color:inherit;background:none;border:none}
+:focus-visible{outline:3px solid #ce4f24;outline-offset:4px}
+header,footer,.row,.ticks,.brand{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header,footer{font-size:.95rem;flex-wrap:wrap}
+header{padding:21px 0 17px;border-bottom:1.5px solid var(--ink)}
+.brand{font-weight:650;gap:10px}
+.mark{display:inline-block;width:25px;height:25px;border-radius:100%;background:var(--blue);box-shadow:inset 0 0 0 3px #e9ad3e,inset 0 0 0 7px #fffdf4;outline:1px solid var(--ink)}
+.toplinks{display:flex;gap:24px}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.06;font-weight:400;letter-spacing:-.045em}
+h1{font-size:clamp(2.85rem,6.3vw,5.1rem);margin:32px 0 15px;text-align:center}
+h2{font-size:clamp(2rem,3.7vw,3.2rem)}
+h3{font-size:clamp(1.8rem,3.1vw,2.55rem)}
+.intro{font-size:clamp(1.12rem,1.65vw,1.35rem);max-width:740px;margin:auto;text-align:center;text-wrap:balance}
+.intro strong{color:var(--blue)}.sam{color:var(--red);font-weight:600}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center;margin:12px 0 36px}
+canvas{display:block;max-width:100%;width:100%;aspect-ratio:1}
+figcaption{font-size:.94rem;text-align:center;color:var(--muted)}
+fieldset{padding:0;margin:0 0 24px;border:0;min-width:0}
+legend{font-weight:600;padding:0;margin:0 0 10px;font-size:1.08rem}
+.options{display:flex;gap:4px;padding:4px;border-radius:11px;background:#eae5d9}
+.options button{flex:1;font-size:1rem;font-weight:550;border-radius:8px;padding:12px 6px;transition:background .18s,color .18s}
+.options button:hover{background:#fffff189}
+.options button[aria-pressed=true]{color:white;background:var(--ink)}
+.control{min-width:0}
+#story{font-size:1.11rem;min-height:4.5em;margin:12px 0}
+#count{margin:28px 0 0}
+.capacity{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;border-top:1px solid var(--rule);padding:13px 0 0}
+.capacity b{display:block;font:2rem/1.2 Georgia;color:var(--blue);font-variant-numeric:tabular-nums}
+.capacity span{font-size:.92rem;color:var(--muted)}
+.sub{font-size:.95rem;color:var(--muted);margin-top:9px}
+.under{border-top:1px solid var(--ink);padding:36px 0 42px;display:grid;grid-template-columns:40% 1fr;gap:7%;align-items:center}
+.under p{margin:14px 0 0}
+.weeks{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px}
+.weeks span{display:grid;text-align:center;font-size:.9rem;color:var(--muted);gap:6px}
+.weeks b{font-weight:550;font-size:1.15rem;padding:12px 0;background:#e5e1d5;border-radius:5px;color:var(--ink)}
+.weeks .hit{background:var(--blue);color:white}.weeks .shown{outline:2px solid var(--ink);outline-offset:2px}
+.key{font-size:.92rem;color:var(--muted);margin-top:12px}
+.overall{border-top:1px solid var(--ink);padding:42px 0}
+.overall>p{margin:12px 0 20px;max-width:760px;font-size:1.14rem}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:start}
+.compare>div{min-width:0}
+.bar{display:grid;grid-template-columns:8.1em 1fr 3.55em;align-items:center;gap:10px;margin:12px 0;font-size:1rem;font-variant-numeric:tabular-nums}
+.bar b{text-align:right}
+.track{height:22px;background:#e8e3d6}
+.track i{display:block;height:100%;transition:width .38s}
+.bar.num0 i{background:#58686a}.bar.num1 i{background:var(--blue)}
+.tick{font:600 .94rem/1.4 -apple-system,BlinkMacSystemFont,sans-serif}
+#gap{font-weight:600;color:var(--blue);margin-top:18px}
+#scenario{margin-bottom:18px}
+#scenario button{padding:10px 5px;font-size:.94rem}
+#explain{margin-top:12px}
+.chips{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;margin-top:12px}
+.chips i{display:block;height:24px;border-radius:3px;background:var(--blue)}.chips i.loss{background:#c34225}
+.notes{border-top:1px solid var(--ink)}
+details{border-bottom:1px solid var(--rule);padding:18px 0}
+summary{font-size:1.08rem;font-weight:600}
+details p{max-width:790px;margin-top:12px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:1rem;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:9px 4px;border-bottom:1px solid var(--rule)}
+th:first-child,td:first-child{text-align:left}
+footer{padding-top:22px}
+#reset{font-size:.95rem;text-decoration:underline;text-underline-offset:4px;padding:0}
+#reset:hover{color:var(--blue)}
+@media(max-width:850px){
+ body{padding:0 23px 32px}.hero{gap:3%}.capacity span{font-size:.88rem} .compare{gap:4%}
+ .options button{font-size:.95rem}.bar{font-size:.9rem}.weeks{gap:4px}
+}
+@media(max-width:730px){
+ body{padding:0 18px 26px;font-size:1rem}header,footer{font-size:.9rem;gap:8px}header{padding:16px 0}.toplinks{gap:15px}.mark{width:20px;height:20px}
+ h1{margin:24px 0 13px;font-size:clamp(2.3rem,8.8vw,3.35rem);text-wrap:balance}.intro{font-size:1.05rem}
+ .hero,.under,.compare{grid-template-columns:1fr;gap:20px}
+ .hero{margin:4px 0 27px}canvas{max-width:360px;margin:auto}
+ figcaption{font-size:.88rem}.control{display:flex;flex-direction:column}
+ fieldset{margin-bottom:16px}legend{font-size:1rem;margin-bottom:7px}
+ #count{margin-top:4px}#story{font-size:1rem;min-height:0;margin:10px 0 16px}
+ .under,.overall{padding:26px 0}.weeks{gap:4px}.weeks b{font-size:1rem;padding:10px 0}
+ .weeks span{font-size:.79rem}.overall>p{font-size:1rem}
+ .compare{gap:24px}#scenario button{font-size:.9rem}.bar{gap:6px}
+ table{font-size:.87rem}td,th{padding:8px 2px}.key,.sub{font-size:.9rem}.capacity{gap:6px}
+ footer{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:380px){.brand{gap:6px}.toplinks{gap:11px}.mark{display:none}.weeks span{font-size:.69rem}.weeks{gap:3px}.options button{font-size:.87rem}.capacity span{font-size:.8rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><span class="brand"><i class="mark" aria-hidden="true"></i>Ashby simulation</span><nav class="toplinks"><a href="#results">Results</a><a href="#methods">Methods</a><a href="https://anruigu.github.io/">Allie Gu</a></nav></header>
+<main>
+<h1>Why is this seat empty?</h1>
+<p class="intro"><strong>Jo</strong> is widowed. Her club wants her to meet three different people in person each week. Change two rules and see whether <span class="sam">Sam</span> joins her for dinner.</p>
+<noscript>This illustration needs JavaScript. The results and methods are available below.</noscript>
+<section class="hero" aria-label="Replay one dinner">
+<figure><canvas role="img" width="1050" height="1050" aria-label="Jo’s table in week 95"></canvas><figcaption>Week 95 · Each line shows someone Jo spoke to.</figcaption></figure>
+<div class="control">
+<fieldset><legend>What earns the provider a bonus?</legend><div class="options" id="payment"><button aria-pressed="true">Service use</button><button aria-pressed="false">Meeting the goal</button></div></fieldset>
+<fieldset><legend>Can they use the app and attend in the same week?</legend><div class="options" id="policy"><button aria-pressed="true">One or the other</button><button aria-pressed="false">Both allowed</button></div></fieldset>
+<div aria-live="polite" aria-atomic="true"><h3 id="count">Jo spoke to two people.</h3><p id="story">Sam booked a chat with the companion app. That used up Sam’s one opportunity for the week. Try paying for the weekly goal instead.</p></div>
+<div class="capacity"><div><b id="apps">62</b><span>App sessions</span></div><div><b id="rides">21</b><span>Van seats</span></div><div><b id="tables">12</b><span>Dinner tables</span></div></div>
+<div class="row sub"><span>Sam’s club · Fixed staff budget</span><button id="reset">Reset</button></div>
+</div></section>
+<section class="under"><div><h3>Jo’s last 12 weeks</h3><p id="season"></p></div>
+<div><div id="weeks" class="weeks" role="img" aria-label="Jo’s weekly contacts"></div><div class="key">People Jo spoke to each week. Blue means she met the goal. The outline marks the dinner above.</div></div></section>
+<section class="overall" id="results"><h2>What happened across 24 worlds?</h2>
+<p>I ran each payment rule for two years with the same 1,200 simulated residents in each world. I compared the last 12 weeks.</p>
+<div class="compare">
+<div><fieldset id="scenario"><legend>Who can still request a visit after using the app?</legend><div class="options" id="access"><button aria-pressed="true">Nobody</button><button aria-pressed="false">Half, at random</button><button aria-pressed="false">Everyone</button></div></fieldset>
+<div class="tick">Share meeting the goal in an average week</div>
+<div class="bar num0">Service use<div class="track"><i></i></div><b></b></div>
+<div class="bar num1">Meeting the goal<div class="track"><i></i></div><b></b></div>
+<div aria-live="polite" id="gap"></div><div class="sub" id="interval"></div></div>
+<div><h3 id="worlds"></h3><div class="chips" aria-hidden="true"></div><div class="key">One mark per world. Blue favors the contact bonus. Red favors the service bonus.</div><p id="explain"></p></div>
+</div>
+</section>
+<section class="notes" id="methods">
+<details><summary>How does the simulation work?</summary>
+<p>These are replays of a simulation. The top controls change one table and Jo’s 12-week record. They also set the starting schedule for the results below. The lower controls compare both bonuses across all 24 worlds, including an intermediate schedule where each app user gets a fresh 50% chance to seek a visit each week.</p>
+<p>Each provider tries three ways to divide staff time between app sessions, rides and six-person tables. Every four weeks it chooses again, favoring packages that earned more in the past. Members can decline and rides can run out. People sitting together may talk, especially if they share an interest or spoke the previous week.</p>
+<p>With the service bonus, the provider earns credit for each visit or app session. In year two an app session earns 50% more credit. With the contact bonus, the provider earns credit when widowed members report speaking to at least three people that week. Reports are wrong 8% of the time. I score the simulated conversations themselves, including weeks when someone stays home.</p>
+</details>
+<details><summary>Where did this dinner come from?</summary>
+<p>In <a href="https://paxmachina.ai/telocracy">Joe Edelman’s <em>Telocracy</em></a>, a group of senior services clubs commissions a shared outcome. I tested one part of that idea in four simulated towns, each with three clubs of 100 people. The residents and providers follow programmed rules.</p>
+<p>I picked week 95 of world 41004 because the same two people talked to Jo under both payment rules and Sam’s presence changed. Jo and Sam are names for simulated residents 276 and 285. The dinner illustrates a group meeting. The attendance and conversations come from the simulation. One unusually clear dinner can’t tell us what happens to most people.</p>
+</details>
+<details><summary>What if the reports are less reliable?</summary>
+<p>With both activities allowed, raising the reporting error rate from 8% to 25% reduced the contact bonus advantage from 3.6 to 2.7 percentage points. Here are all seven comparisons. The final column is the difference in percentage points with a 95% paired interval.</p>
+<table><thead><tr><th>Scenario</th><th>Service</th><th>Goal</th><th>Gap [95% interval]</th></tr></thead><tbody><tr><td>App or visit</td><td>32.0%</td><td>40.8%</td><td>+8.82 [8.19, 9.46]</td></tr>
+<tr><td>Half can do both</td><td>44.3%</td><td>48.4%</td><td>+4.10 [3.32, 4.88]</td></tr>
+<tr><td>Both allowed</td><td>52.8%</td><td>56.4%</td><td>+3.60 [2.86, 4.33]</td></tr>
+<tr><td>Both, one credit</td><td>51.8%</td><td>56.4%</td><td>+4.55 [3.24, 5.87]</td></tr>
+<tr><td>Both, no premium</td><td>51.9%</td><td>56.4%</td><td>+4.48 [3.56, 5.40]</td></tr>
+<tr><td>Either, 25% error</td><td>32.0%</td><td>39.0%</td><td>+6.98 [6.31, 7.66]</td></tr>
+<tr><td>Both, 25% error</td><td>52.8%</td><td>55.5%</td><td>+2.75 [2.16, 3.34]</td></tr>
+</tbody></table>
+<p>One credit means the provider only earns the larger credit for a member who does both. No premium means that app use and visits pay the same throughout. The last two rows use the higher reporting error rate.</p>
+<p>I measured weeks 93–104 of two simulated years. Each world gets equal weight. These intervals describe variation across simulations. Real-world loneliness, friendship quality and the amount of time people actually give up to use apps remain open questions.</p>
+<p><a href="ashby-results.csv" download="ashby-results.csv">Download all 24 paired results for each scenario (CSV)</a></p>
+</details></section>
+</main>
+<footer><span>Inspired by <a href="https://paxmachina.ai/telocracy">Joe Edelman’s Telocracy</a></span><span>Built with <a href="https://river.ai/pilot">River AI’s Pilot</a></span></footer>
+<script>
+const cvs=document.querySelector('canvas'), g=cvs.getContext('2d',{alpha:false});
+const ink='#182a32',paper='#faf5e9', muted='#53605f', rose='#c74223', red='#de4c30', blue='#204ec1', sky='#c2ddee', gold='#efb64d', pine='#286a57',white='#fffdf4', tau='#c9c2af';
+const pi=Math.PI, sin=Math.sin, cos=Math.cos, tau2=2*pi;
+let t=0;
+function clip(x){return Math.min(1,Math.max(0,x))}
+function smooth(x){x=clip(x);return x*x*(3-2*x)}
+
+function place(x,y,r,s,fn){g.save();g.translate(x,y);g.rotate(r);g.scale(s,s);fn();g.restore()}
+function fade(a,fn){if(a<=0)return;g.save();g.globalAlpha*=clip(a);fn();g.restore()}
+function paint(fill,c,w){if(fill){g.fillStyle=fill;g.fill()}if(c){g.strokeStyle=c;g.lineWidth=w;g.stroke()}}
+function oval(x,y,w,h,f,c,l=2,r=0){g.beginPath();g.ellipse(x,y,w,h,r,0,tau2);paint(f,c,l)}
+function dot(x,y,w,f,c,l=2){oval(x,y,w,w,f,c,l)}
+function rect(x,y,w,h,f,r=0,c,l=2){g.beginPath();g.roundRect(x,y,w,h,r);paint(f,c,l)}
+function path(d,f,c,l=2){let p=new Path2D(d);if(f){g.fillStyle=f;g.fill(p)}if(c){g.strokeStyle=c;g.lineWidth=l;g.stroke(p)}}
+function line(x,y,u,v,c,w=2){g.beginPath();g.moveTo(x,y);g.lineTo(u,v);paint(null,c,w)}
+function txt(str,x,y,size,opt={}){
+ g.save();g.font=(opt.i?'italic ':'')+(opt.b||'400')+' '+size+'px '+(opt.font||'"Helvetica Neue",Arial');
+ g.textAlign=opt.a||'center';g.textBaseline='alphabetic';g.fillStyle=opt.c||ink;g.letterSpacing=(opt.sp??(-size*.022))+'px';
+ if(opt.max&&g.measureText(str).width>opt.max) g.scale(1,1);
+ g.fillText(str,x,y,opt.max||1100);g.restore()
+}
+function seed(s){return ()=>((s=Math.imul(s,1664525)+1013904223>>>0)/4294967296)}
+const speck=document.createElement('canvas');speck.width=540;speck.height=675;
+{let h=speck.getContext('2d'),rnd=seed(72);for(let j=0;j<31000;j++){h.fillStyle=rnd()>.5?'#2e210f16':'#ffffff1c';h.fillRect(rnd()*540,rnd()*675,rnd()*1.2,rnd()*1.3)}}
+function plate(i){
+ place(0,180,.06*sin(i*82),1,()=>{
+  dot(2,5,52,'#4a342b33');dot(0,0,52,white,ink,2);dot(0,0,45,null,'#538090',2);dot(0,0,36,'#f4e9cb','#e4d9c0',1.5);
+  let r=seed(i*283+52);
+  if(i%2===0){
+   for(let j=0;j<18;j++)oval((r()-.5)*36,(r()-.5)*34,15,7,null,j%3?'#de9029':'#e5b34a',4,r()*pi);
+   for(let j=0;j<6;j++)dot(r()*36-18,r()*36-18,5+r()*3,'#c23e20');
+   oval(0,-5,11,5,pine,null,0,.75);oval(-4,7,12,5,'#40753f',null,0,-.7)
+  } else {
+   for(let j=0;j<26;j++)oval(r()*42-21,r()*42-21,10,5,[pine,'#94a55b','#c7cf82','#4d783e'][j%4],null,0,r()*pi);
+   for(let j=0;j<7;j++){let x=r()*40-20,y=r()*40-20;dot(x,y,6,j%2?'#d14224':'#fff7c7');dot(x+1,y-1,2,j%2?'#f2a347':'#ebda99')}
+  }
+  for(let j of [-1,1]){
+   rect(j*65-3,0,6,38,'#f8f2db',3,ink,1.7);
+   if(j<0)path('M-68 3 Q-73 -23 -64 -36 L-62 -36 L-62 3Z',white,ink,1.6)
+   else {rect(58,-20,14,21,white,6,ink,1.5);for(let z=0;z<4;z++)line(59+z*4,-33,59+z*4,-16,ink,1.8)}
+  }
+  dot(-71,-56,18,'#4c392544');dot(-74,-60,17,'#d7ece6',ink,1.8);dot(-74,-60,12,'#90bcb9',white,2);oval(-78,-65,4,2,white);
+ })
+}
+function tablecloth(){
+ dot(4,14,267,'#43280e20');dot(0,6,261,'#ad593e',ink,4);dot(0,0,261,'#f8d5a4',ink,3);
+ g.save();g.clip();for(let j=-290;j<270;j+=36){rect(j,-285,17,570,'#ce3e2523');rect(-285,j,570,17,'#ce3e2523')}g.restore();
+ dot(0,0,251,null,'#a74631',2);
+ for(let i=0;i<6;i++)place(0,0,i*pi/3,1,()=>plate(i));
+ // A vase of cut flowers, bread and olives.
+ place(-25,11,-.33,1,()=>{
+  oval(0,2,48,28,'#bc7437',ink,2);oval(0,1,42,22,'#86522f');
+  for(let i=-1;i<=1;i++)place(i*20,0,-.35+i*.3,1,()=>{oval(0,-1,13,25,'#f2bd64','#663b25',2);for(let j=-1;j<=1;j++)line(-6,j*10-3,6,j*10+1,'#fff0b6',4)})});
+ dot(50,34,25,white,ink,2);for(let j=0;j<6;j++)oval(50+12*cos(j*1.05),34+12*sin(j*1.05),7,9,j%2?pine:'#654334',null,0,j*2);
+ dot(21,-48,23,'#b0d0c8',ink,2);
+ for(let j=0;j<9;j++)place(21,-48,j*2.4,1,()=>{oval(0,22,6,21,pine);if(j%2){for(let i=0;i<5;i++)dot(7*cos(i*1.26),23+7*sin(i*1.26),6,white);dot(0,23,4,gold)}})
+}
+function chair(){
+ rect(-75,295,150,125,'#ad6c3d',38,ink,3);rect(-65,305,130,103,'#e9bd7d',32,ink,2.5);
+ for(let i=-4;i<=4;i++)line(i*11,315,i*11,400,'#b88245',2)
+ path('M-80 350 Q-88 436 0 435 Q88 436 80 350',null,ink,22);
+ path('M-80 350 Q-88 436 0 435 Q88 436 80 350',null,'#b7703e',16);
+}
+function mobile(z=1){
+ place(0,350,-.13,z,()=>{rect(-41,-69,82,138,ink,14);rect(-34,-61,68,118,'#fff4da',9);rect(-13,-57,26,5,ink,3);
+ rect(-26,-37,42,24,blue,9);rect(-16,-5,43,25,red,9);for(let i=-1;i<=1;i++){dot(-5+i*9,-25,2.7,white);dot(5+i*9,7,2.7,white)}rect(-26,31,27,13,sky,6);
+ for(let i=-1;i<=1;i++)place(0,0,i*.35,1,()=>line(0,-86,0,-93-7*sin(6*t),rose,4))
+ })
+}
+const styles={
+ 276:[blue,'#b37550','#e8e4d5',0], 285:[red,'#ebad7e','#574139',1],
+ 269:[pine,'#76452e','#ada499',2],247:['#e9ad3e','#e5a277','#eae4d0',3],
+ 279:['#9477aa','#da8e61','#43362c',1],221:['#75aab9','#9b5741','#342e2c',2],
+ 268:['#9c86ad','#8f5135','#c7b6a1',3],289:['#85a5b7','#e1a17d','#45382f',0]};
+function person(id,idx,shift=0){
+ const [color,skin,hair,style]=styles[id], f=t*1.75+idx*1.79, n=sin(f)*2;
+ place(0,shift,0,1,()=>{
+  // Folds, cuffs, hands and a shirt collar.
+  path('M-94 326 Q-90 285 -36 290 L38 290 Q94 286 94 338 L78 392 Q45 421 0 420 Q-59 419 -81 388 Z',color,ink,3);
+  path('M-49 316 Q0 378 54 316 L26 297 L-27 297 Z',white,ink,2);
+  for(let side of [-1,1]){
+   g.save();g.scale(side,1);
+   place(76,330,.07*sin(f+side),1,()=>{
+    path('M-27 9 Q-27 39 8 33 Q44 31 34 -27 L22 -84 L-14 -78 L-12 -29',color,ink,3);
+    if(style===3||id===276)for(let j=0;j<4;j++)line(-13+j*.4,-66+12*j,23+j*2,-70+12*j,'#fff8dc8c',3)
+    rect(-17,-90,41,18,white,5,ink,2.5);
+    path('M-12 -90 Q-28 -104 -23 -116 Q-19 -122 -14 -114 L-12 -109 L-16 -128 Q-14 -139 -7 -132 Q-5 -139 1 -133 Q8 -139 12 -129 L17 -108 L15 -90Z',skin,ink,2.3);
+    line(-6,-131,-4,-119,'#814d38',1.3);line(2,-130,4,-120,'#814d38',1.3)
+   });g.restore()
+  }
+  place(n,323+n,.11*sin(f*.8),1,()=>{
+   oval(2,7,60,63,'#211d1940');
+   oval(0,-19,48,49,skin,ink,2.5);oval(0,-64,10,10,skin,ink,2);
+   for(let s of [-1,1]){
+    oval(49*s,-9,9,14,skin,ink,2);
+    if(style===3||id===276){oval(s*25,-56,19,8,'#a7ccd4',ink,2.5);line(s*41,-56,s*50,-24,ink,2.5)}
+    if(style===0)dot(s*51,0,5,gold,ink,1.5)
+   }
+   if(style===0||style===2){
+    for(let j=0;j<14;j++)dot(cos(j*.449)*44,sin(j*.449)*42-1,14+(j%3)*1.6,hair,ink,2.5);
+    dot(0,-1,51,hair);
+    for(let j=0;j<11;j++)place(0,-1,j*.57,1,()=>path('M-5 35 Q-16 53 4 53',null,style===0?'#adab9b':'#17130f60',2.2))
+    if(style===0){oval(2,38,28,25,hair,ink,2.4);path('M-14 35 Q4 59 21 33 M-9 30 Q3 42 11 33',null,'#b5ad9f',2.2)}
+   }else{
+    path('M-53 -9 Q-59 -53 -20 -59 Q-11 -63 -6 -52 Q14 -68 39 -46 Q61 -27 52 10 Q39 60 2 57 Q-47 54 -53 -9Z',hair,ink,3);
+    if(style===3)oval(2,-14,39,38,skin);
+    else for(let j=-2;j<=2;j++)path('M'+(j*16)+' -39 q-22 29 1 62',null,'#fff9e33a',3)
+   }
+  })
+ })
+}
+function bubble(x,y,s,c,w=118){
+ place(x,y,0,1,()=>{rect(-w/2,-29,w,58,c,29);txt(s,0,12,35,{b:600,c:white})})
+}
+function connection(i,p,c){
+ if(p<=0)return;
+ let a=i*pi/3;
+ let x=-222*sin(a),y=222*cos(a);
+ let sx=-8*sin(a),sy=222;
+ g.save();g.beginPath();g.moveTo(sx,sy);
+ let mid=(x>0?1:-1)*68;
+ g.quadraticCurveTo(x*.55+mid,(y+sy)*.5-25,x,y);
+ let length=1.18*Math.hypot(x-sx,y-sy)+30;
+ g.setLineDash([length*p,2000]);g.strokeStyle=white;g.lineWidth=16;g.stroke();g.strokeStyle=c;g.lineWidth=8;g.stroke();g.restore();
+ let k=p;
+ dot((1-k)**2*sx+2*k*(1-k)*(x*.55+mid)+k*k*x,(1-k)**2*sy+2*k*(1-k)*((y+sy)*.5-25)+k*k*y,12,c,white,4);
+}
+function supper(mode,drawA,drawB,drawC=0,drawD=0,arrival=1){
+ const ids=mode===2?[276,247,268,269,285,289]:[276,247,279,269,mode===1?285:0,221];
+ for(let i=0;i<6;i++)place(0,0,pi*i/3,1,chair);
+ tablecloth();
+ for(let i=0;i<6;i++)place(0,0,pi*i/3,1,()=>{
+  if(ids[i]) {if(i===4)fade(arrival,()=>person(ids[i],i,130*(1-arrival)));else person(ids[i],i)}
+ });
+ if(!mode){
+  place(0,0,pi*4/3,1,()=>{oval(0,361,104,103,null,rose,5,.16)});
+  place(305,-175,0,.82,()=>place(0,-350,0,1,()=>mobile()))
+ }
+ connection(1,drawA,blue);connection(3,drawB,blue);connection(4,drawC,rose);connection(5,drawD,blue);
+ if(drawA>0)dot(0,222,12,blue,white,4);
+ bubble(-117,368,'Jo',blue,85);bubble(392,-292,'Sam',rose,113);
+ if(mode===2&&!pay)place(414,-88,0,.76,()=>place(0,-350,0,1,mobile))
+}
+
+const result=[{"book": 0.32006673939172015, "pay": 0.40828824157777355, "diff": 0.08822150218605339, "lo": 0.08186271058606043, "hi": 0.09458029378604635, "positive": 24, "wins": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true]}, {"book": 0.4432427947512474, "pay": 0.48426946625352535, "diff": 0.04102667150227788, "lo": 0.033246819081089986, "hi": 0.048806523923465774, "positive": 24, "wins": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true]}, {"book": 0.5276078552520257, "pay": 0.5635909406097004, "diff": 0.03598308535767467, "lo": 0.02863420978571616, "hi": 0.043331960929633186, "positive": 23, "wins": [true, true, true, false, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true]}], records=[[{"week": 93, "table": [], "peers": [], "apps": [276, 285], "plan": 1}, {"week": 94, "table": [], "peers": [], "apps": [285], "plan": 1}, {"week": 95, "table": [279, 221, 247, 276, 269], "peers": [247, 269], "apps": [285], "plan": 1}, {"week": 96, "table": [], "peers": [], "apps": [], "plan": 1}, {"week": 97, "table": [], "peers": [], "apps": [276, 285], "plan": 1}, {"week": 98, "table": [], "peers": [], "apps": [276, 285], "plan": 1}, {"week": 99, "table": [], "peers": [], "apps": [], "plan": 1}, {"week": 100, "table": [], "peers": [], "apps": [276, 285], "plan": 1}, {"week": 101, "table": [], "peers": [], "apps": [], "plan": 1}, {"week": 102, "table": [], "peers": [], "apps": [276, 285], "plan": 1}, {"week": 103, "table": [], "peers": [], "apps": [], "plan": 1}, {"week": 104, "table": [], "peers": [], "apps": [], "plan": 1}], [{"week": 93, "table": [], "peers": [], "apps": [276, 285], "plan": 2}, {"week": 94, "table": [], "peers": [], "apps": [285], "plan": 2}, {"week": 95, "table": [279, 221, 247, 276, 269, 285], "peers": [247, 269, 285], "apps": [], "plan": 2}, {"week": 96, "table": [], "peers": [], "apps": [], "plan": 2}, {"week": 97, "table": [], "peers": [], "apps": [276], "plan": 2}, {"week": 98, "table": [], "peers": [], "apps": [276, 285], "plan": 2}, {"week": 99, "table": [], "peers": [], "apps": [], "plan": 2}, {"week": 100, "table": [], "peers": [], "apps": [276], "plan": 2}, {"week": 101, "table": [], "peers": [], "apps": [], "plan": 1}, {"week": 102, "table": [], "peers": [], "apps": [276, 285], "plan": 1}, {"week": 103, "table": [], "peers": [], "apps": [], "plan": 1}, {"week": 104, "table": [], "peers": [], "apps": [], "plan": 1}], [{"week": 93, "table": [211, 276, 269, 289, 247, 285], "peers": [211, 269, 289, 247, 285], "apps": [276, 285], "plan": 1}, {"week": 94, "table": [], "peers": [], "apps": [285], "plan": 1}, {"week": 95, "table": [268, 247, 276, 289, 269, 285], "peers": [247, 289, 269, 285], "apps": [285], "plan": 1}, {"week": 96, "table": [], "peers": [], "apps": [], "plan": 1}, {"week": 97, "table": [268, 211, 289, 276, 285], "peers": [211, 289, 285], "apps": [276, 285], "plan": 1}, {"week": 98, "table": [], "peers": [], "apps": [276, 285], "plan": 1}, {"week": 99, "table": [], "peers": [], "apps": [], "plan": 1}, {"week": 100, "table": [228, 201, 276, 211, 289, 247], "peers": [289, 247], "apps": [276, 285], "plan": 1}, {"week": 101, "table": [], "peers": [], "apps": [], "plan": 1}, {"week": 102, "table": [], "peers": [], "apps": [276, 285], "plan": 1}, {"week": 103, "table": [], "peers": [], "apps": [], "plan": 1}, {"week": 104, "table": [], "peers": [], "apps": [], "plan": 1}], [{"week": 93, "table": [276, 269, 289, 247, 285], "peers": [269, 289, 247, 285], "apps": [276, 285], "plan": 2}, {"week": 94, "table": [], "peers": [], "apps": [285], "plan": 2}, {"week": 95, "table": [268, 247, 276, 289, 269, 285], "peers": [247, 289, 269, 285], "apps": [], "plan": 2}, {"week": 96, "table": [], "peers": [], "apps": [], "plan": 2}, {"week": 97, "table": [247, 268, 211, 289, 276, 285], "peers": [211, 289, 285], "apps": [276, 285], "plan": 0}, {"week": 98, "table": [], "peers": [], "apps": [276, 285], "plan": 0}, {"week": 99, "table": [], "peers": [], "apps": [], "plan": 0}, {"week": 100, "table": [276, 211, 289, 247, 285], "peers": [289, 247], "apps": [276, 285], "plan": 0}, {"week": 101, "table": [], "peers": [], "apps": [], "plan": 1}, {"week": 102, "table": [], "peers": [], "apps": [276, 285], "plan": 1}, {"week": 103, "table": [], "peers": [], "apps": [], "plan": 1}, {"week": 104, "table": [], "peers": [], "apps": [], "plan": 1}]];
+let pay=false,both=false,began=0,frame;
+const el=id=>document.getElementById(id);
+const buttons=(group,index)=>Array.from(el(group).children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+function animation(now){
+ t=(now-began)/1000;
+ g.resetTransform();rect(0,0,1050,1050,paper);
+ const mode=both?2:pay?1:0;
+ const p=matchMedia('(prefers-reduced-motion: reduce)').matches?1:smooth(t/.46);
+ place(512,523,0,1.08,()=>supper(mode,1,1,mode?p:0,both?p:0,p));
+ g.drawImage(speck,0,0,1050,1050);
+ if(p<1)frame=requestAnimationFrame(animation);
+}
+function aggregate(i){
+ buttons('access',i);
+ const v=result[i];
+ document.querySelectorAll('.bar').forEach((row,j)=>{
+   const value=100*v[j?'pay':'book'];
+   row.querySelector('i').style.width=value+'%';
+   row.querySelector('b').textContent=value.toFixed(1)+'%';
+ });
+ el('gap').textContent='The contact bonus added '+(v.diff*100).toFixed(1)+' percentage points.';
+ el('interval').textContent='95% paired interval, '+(100*v.lo).toFixed(1)+' to '+(100*v.hi).toFixed(1)+' points';
+ el('worlds').textContent=v.positive===24?'Higher in all 24 worlds':'Higher in 23 of 24 worlds';
+ document.querySelector('.chips').innerHTML=v.wins.map(win=>win?'<i></i>':'<i class="loss"></i>').join('');
+ el('explain').textContent=[
+ 'An app session takes a member’s only slot. Providers that earn more for app use can fill their calendars while leaving seats empty. Try letting everyone do both.',
+ 'Even a partial change narrows the gap. With more chances to attend, the weekly rate rises under both payment rules, especially the service bonus.',
+ 'The service bonus catches up. Letting people do both raises its success rate from 32.0% to 52.8%. That change is larger than the effect of switching bonuses under either schedule.'
+ ][i];
+}
+function draw(){
+ buttons('payment',+pay);buttons('policy',+both);
+ const index=2*Number(both)+Number(pay), weeks=records[index], row=weeks[2];
+ const n=row.peers.length;
+ el('count').textContent='Jo spoke to '+['zero','one','two','three','four'][n]+' people.';
+ el('story').textContent=[
+ 'Sam booked a chat with the companion app. That used up Sam’s one opportunity for the week. Try paying for the weekly goal instead.',
+ 'The provider offered more rides and fewer app sessions. Sam came by van and spoke to Jo. That brought her to three.',
+ 'Sam used the app and came to dinner. Jo spoke to Sam and three others, even with the original service bonus.',
+ 'Sam came by van without using the app. Jo met the same four people as she did under the service bonus.'
+ ][index];
+ cvs.setAttribute('aria-label',el('count').textContent+' '+el('story').textContent);
+ const pkg=[[104,12,9],[62,21,12],[20,30,15]][row.plan];
+ ['apps','rides','tables'].forEach((key,i)=>el(key).textContent=pkg[i]);
+ const met=weeks.filter(w=>w.peers.length>=3).length;
+ el('season').textContent=met===0?'Jo attended only once. She never met the three-person goal.':met===1?'Jo met the goal once, at the dinner shown above. She missed the other 11 weeks.':'Jo met the goal in '+met+' weeks. In week 100 she also attended, but only spoke to two people.';
+ el('weeks').innerHTML=weeks.map(w=>'<span>'+w.week+'<b class="'+(w.peers.length>=3?'hit ':'')+(w.week===95?'shown':'')+'">'+w.peers.length+'</b></span>').join('');
+ el('weeks').setAttribute('aria-label','Contacts from weeks 93 to 104, in order, '+weeks.map(w=>w.peers.length).join(', '));
+ cancelAnimationFrame(frame);began=performance.now();frame=requestAnimationFrame(animation);aggregate(both?2:0);
+}
+for(const group of ['payment','policy','access']) Array.from(el(group).children).forEach((button,i)=>{
+ button.onclick=()=>{if(group==='access'){aggregate(i);return}
+ if(group==='payment')pay=!!i;else both=!!i;draw()}
+});
+el('reset').onclick=()=>{both=false;pay=false;draw()};
+draw();
+
+</script>
+</body></html>
