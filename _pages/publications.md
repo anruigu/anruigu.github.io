@@ -10,6 +10,7 @@ author_profile: true
 <div class="pub-card">
   <div class="pub-card__title">Fig: Automated Multiagent Behavior Elicitor</div>
   <div class="pub-card__authors"><strong>Anrui (Allie) Gu</strong>, Zhichao Wang, Nicolai Ouporov</div>
+  <div class="pub-card__venue">AAMAS 2027</div>
   <div class="pub-card__preview">An agentic system that takes a natural language behavior description and performs targeted elicitation interventions on game environments, turning multiagent games into programmable test beds for behavior evaluation.</div>
   <div class="pub-card__meta">
     <a href="https://arxiv.org/abs/2610.28891" target="_blank" rel="noopener">Paper &rarr;</a>
@@ -46,6 +47,12 @@ author_profile: true
 }
 .pub-card__authors {
   font-size: 0.8rem;
+  color: #555;
+  margin-bottom: 0.35rem;
+}
+.pub-card__venue {
+  font-size: 0.8rem;
+  font-style: italic;
   color: #555;
   margin-bottom: 0.35rem;
 }
