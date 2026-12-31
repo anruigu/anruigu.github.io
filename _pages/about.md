@@ -31,7 +31,7 @@ redirect_from:
 
 </div>
 
-Hey! I lead [oversight research](https://www.lesswrong.com/posts/fBBDLoxqZZafP3xZB/behavior-theory-building-for-diverse-agents-and-environments) at [Fleet](https://fleetai.com) and work on various problems in alignment, games, and strategic information.
+Hey! I lead [oversight research](https://www.lesswrong.com/posts/fBBDLoxqZZafP3xZB/behavior-theory-building-for-diverse-agents-and-environments) at [Fleet](https://fleetai.com).
 
 <div class="previously-section" markdown="1">
 
